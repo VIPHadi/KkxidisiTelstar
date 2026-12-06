@@ -3,11 +3,20 @@
 from telethon.sync import TelegramClient
 from telethon.sessions import StringSession
 
-API_ID, API_HASH = 0, ""      # حط قيمك من my.telegram.org
+API_ID   = 2040
+API_HASH = "b18441a1ff607e10a989891a5462e627"
 
-with TelegramClient(StringSession(), API_ID, API_HASH) as c:
+DEVICE = dict(
+    device_model="Desktop",
+    system_version="Windows 10",
+    app_version="3.4.3 x64",
+    lang_code="en",
+    system_lang_code="en-US",
+)
+
+with TelegramClient(StringSession(), API_ID, API_HASH, **DEVICE) as c:
     s = c.session.save()
-    print("\n" + "=" * 50)
+    print("\n" + "=" * 60)
     print("SESSION_STR =")
     print(s)
-    print("=" * 50)
+    print("=" * 60)
