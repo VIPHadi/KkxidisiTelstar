@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Userbot Checker + Control Panel — نسخة كاملة بملف واحد
+API: 2040 (Telegram Desktop)
 التثبيت:  pip install aiogram telethon aiohttp
 التشغيل:  python app.py
 """
@@ -21,9 +22,9 @@ from telethon import TelegramClient, errors
 from telethon.sessions import StringSession
 
 # ======================= عدّل من هنا فقط =======================
-API_ID        = 0                     # من my.telegram.org
-API_HASH      = ""                    # من my.telegram.org
-SESSION_STR   = ""                    # من login.py — خله فارغ أول مرة، يسألك رقم + كود
+API_ID        = 2040                                  # Telegram Desktop الرسمي
+API_HASH      = "b18441a1ff607e10a989891a5462e627"    # Telegram Desktop الرسمي
+SESSION_STR   = ""                    # خله فارغ أول مرة → يسألك رقم + كود، وبعدها يجيك بالرسائل المحفوظة
 
 CONTROL_TOKEN = ""                    # توكن بوت التحكم من @BotFather
 ADMINS        = []                    # [123456789] آيديك الرقمي
@@ -50,6 +51,15 @@ DEAD_KW    = ["مستخدم", "منتهي", "invalid", "used", "expired"]
 DB_PATH = "checker.db"
 PORT    = int(os.getenv("PORT", "8080"))   # للاستضافة فقط
 # ===============================================================
+
+# بيانات الجهاز (تطابق Telegram Desktop)
+DEVICE = dict(
+    device_model="Desktop",
+    system_version="Windows 10",
+    app_version="3.4.3 x64",
+    lang_code="en",
+    system_lang_code="en-US",
+)
 
 RANDOM_ALPHABET = string.ascii_letters + string.digits
 PLUGINS = ("giftcode", "redeem_bot", "http")
@@ -484,7 +494,7 @@ async def main():
     state = State(db)
     bot = Bot(CONTROL_TOKEN)
 
-    client = TelegramClient(StringSession(SESSION_STR), API_ID, API_HASH)
+    client = TelegramClient(StringSession(SESSION_STR), API_ID, API_HASH, **DEVICE)
     await client.connect()
     if not await client.is_user_authorized():
         log.warning("الجلسة فارغة — تسجيل دخول تفاعلي (رقم + كود)")
